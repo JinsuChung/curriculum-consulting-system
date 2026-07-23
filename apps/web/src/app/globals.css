@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f3f6f4;
+  --bg-deep: #e7efe9;
+  --ink: #14231a;
+  --muted: #5a6b60;
+  --line: #c9d6cd;
+  --card: #ffffff;
+  --accent: #1f6b4a;
+  --accent-soft: #d8efe4;
+  --danger: #b42318;
+  --warn: #b54708;
+  --ok: #067647;
+}
+
+@theme inline {
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 0%, #dff0e6 0%, transparent 40%),
+    radial-gradient(circle at 90% 10%, #e8eef5 0%, transparent 35%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.card {
+  background: color-mix(in oklab, var(--card) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(20, 35, 26, 0.05);
+  backdrop-filter: blur(8px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-secondary {
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  background: white;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-critical {
+  background: #fee4e2;
+  color: var(--danger);
+}
+
+.badge-warning {
+  background: #fef0c7;
+  color: var(--warn);
+}
+
+.badge-info {
+  background: #e8f0fe;
+  color: #175cd3;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.75rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.table th {
+  color: var(--muted);
+  font-weight: 600;
+}
