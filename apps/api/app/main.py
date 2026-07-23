@@ -1,23 +1,33 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.database import init_db, engine
+from app.database import engine, init_db
 from app.routers import alerts, auth, content, dashboard, files, metrics, projects
 from app.seed import seed_data
 from sqlmodel import Session
 
+_initialized = False
 
-@asynccontextmanager
-async def lifespan(_: FastAPI):
+
+def ensure_initialized() -> None:
+    global _initialized
+    if _initialized:
+        return
     settings = get_settings()
     settings.upload_path.mkdir(parents=True, exist_ok=True)
     init_db()
     if settings.seed_on_startup:
         with Session(engine) as session:
             seed_data(session)
+    _initialized = True
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    ensure_initialized()
     yield
 
 
@@ -31,10 +41,19 @@ settings = get_settings()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
+    allow_origin_regex=settings.cors_origin_regex,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def init_on_request(request: Request, call_next):
+    # Vercel serverless에서 lifespan이 생략되는 경우 대비
+    ensure_initialized()
+    return await call_next(request)
+
 
 app.include_router(auth.router)
 app.include_router(projects.router)
@@ -43,6 +62,15 @@ app.include_router(alerts.router)
 app.include_router(dashboard.router)
 app.include_router(content.router)
 app.include_router(metrics.router)
+
+
+@app.get("/")
+def root():
+    return {
+        "service": "curriculum-consulting-api",
+        "docs": "/docs",
+        "health": "/health",
+    }
 
 
 @app.get("/health")
