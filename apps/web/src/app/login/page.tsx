@@ -78,31 +78,6 @@ export default function LoginPage() {
           제출 전 누락·불일치·수준 미달을 자동 검증하고, 위험도 높은 학과부터
           컨설팅할 수 있는 운영 시스템입니다.
         </p>
-
-        <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-white/70 p-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/access-qr.png"
-            alt="서비스 접속 QR 코드"
-            width={128}
-            height={128}
-            className="h-28 w-28 shrink-0 rounded-lg bg-white"
-          />
-          <div className="min-w-0 space-y-1">
-            <p className="text-sm font-semibold">모바일로 접속하기</p>
-            <p className="text-xs text-[var(--muted)]">
-              QR 코드를 스캔하면 배포 사이트로 이동합니다.
-            </p>
-            <a
-              href="https://curriculum-consulting-web.vercel.app"
-              target="_blank"
-              rel="noreferrer"
-              className="block truncate text-xs font-medium text-[var(--accent)] underline-offset-2 hover:underline"
-            >
-              curriculum-consulting-web.vercel.app
-            </a>
-          </div>
-        </div>
       </section>
 
       <section className="card p-6 md:p-8">
