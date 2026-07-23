@@ -17,11 +17,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
+  const isPublic = pathname === "/" || pathname === "/login";
+
   useEffect(() => {
-    if (!loading && !user && pathname !== "/login") {
+    if (!loading && !user && !isPublic) {
       router.replace("/login");
     }
-  }, [loading, user, pathname, router]);
+  }, [loading, user, isPublic, router]);
 
   if (loading) {
     return (
@@ -32,7 +34,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   if (!user) {
-    return <>{children}</>;
+    return <main className="mx-auto max-w-7xl px-4 py-4">{children}</main>;
   }
 
   const visible = links.filter((l) => l.roles.includes(user.role));
